@@ -11,11 +11,10 @@
       --card-hover: #263449;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #a78bfa;
-      --accent-3: #34d399;
-      --accent-4: #fbbf24;
-      --accent-5: #f87171;
+      --accent: #38bdf8;   /* 藍：進行/過去點 */
+      --accent-2: #a78bfa; /* 紫：完成/過去的過去 */
+      --accent-3: #34d399; /* 綠：現在/被動 */
+      --accent-4: #fbbf24; /* 黃：痛點 */
       --border: #334155;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,45 +23,43 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.65;
-      padding: 24px 16px 60px;
+      padding: 20px 14px 60px;
     }
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-    }
+    .container { max-width: 920px; margin: 0 auto; }
+
     header {
       text-align: center;
-      margin-bottom: 32px;
-      padding: 28px 20px;
+      margin-bottom: 24px;
+      padding: 24px 16px;
       background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(167,139,250,0.12));
       border: 1px solid var(--border);
       border-radius: 16px;
     }
     header h1 {
-      font-size: 1.9rem;
-      margin-bottom: 10px;
+      font-size: 1.65rem;
+      margin-bottom: 8px;
       background: linear-gradient(90deg, var(--accent), var(--accent-2));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    header p { color: var(--muted); font-size: 1rem; }
+    header p { color: var(--muted); font-size: 0.95rem; }
 
-    /* Interactive Tabs */
+    /* Tabs */
     .layer-nav {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       justify-content: center;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .layer-btn {
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       font-weight: 600;
       transition: all 0.2s ease;
     }
@@ -71,7 +68,7 @@
       background: var(--accent);
       color: #0f172a;
       border-color: var(--accent);
-      box-shadow: 0 0 16px rgba(56,189,248,0.35);
+      box-shadow: 0 0 14px rgba(56,189,248,0.35);
     }
 
     /* Layer Card */
@@ -80,195 +77,229 @@
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 28px;
-      animation: fadeIn 0.28s ease;
+      padding: 22px 18px;
+      animation: fadeIn 0.25s ease;
     }
     .layer-panel.active { display: block; }
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .layer-badge {
       display: inline-block;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 10px;
       border-radius: 6px;
       background: rgba(56,189,248,0.15);
       color: var(--accent);
       margin-bottom: 10px;
     }
-    .layer-panel h2 { font-size: 1.45rem; margin-bottom: 12px; }
+    .layer-panel h2 { font-size: 1.35rem; margin-bottom: 10px; }
     .pain-point {
       background: rgba(251,191,36,0.08);
       border-left: 4px solid var(--accent-4);
-      padding: 14px 16px;
+      padding: 12px 14px;
       border-radius: 0 8px 8px 0;
-      margin: 16px 0;
-      font-size: 0.95rem;
+      margin: 16px 0 0;
+      font-size: 0.92rem;
     }
     .pain-point strong { color: var(--accent-4); }
 
-    .examples {
-      display: grid;
-      gap: 12px;
-      margin: 18px 0;
-    }
+    .examples { display: grid; gap: 10px; margin: 16px 0; }
     .example-box {
       background: rgba(15,23,42,0.65);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 14px 18px;
+      padding: 12px 14px;
     }
-    .en {
-      font-size: 1.12rem;
-      font-weight: 600;
-      color: #fff;
-      margin-bottom: 4px;
-    }
-    .en span.hl { color: var(--accent); }
-    .en span.hl2 { color: var(--accent-2); }
-    .en span.hl3 { color: var(--accent-3); }
-    .zh { color: var(--muted); font-size: 0.92rem; }
+    .en { font-size: 1.08rem; font-weight: 600; color: #fff; margin-bottom: 4px; }
+    .hl-blue { color: var(--accent); }
+    .hl-purple { color: var(--accent-2); }
+    .hl-green { color: var(--accent-3); }
+    .hl-yellow { color: var(--accent-4); }
+    .zh { color: var(--muted); font-size: 0.88rem; }
 
-    /* Visual Timeline */
+    /* ========== NEW ALIGNED TIMELINE ========== */
     .timeline-box {
-      margin: 22px 0 8px;
-      padding: 18px;
-      background: rgba(15,23,42,0.8);
+      margin: 20px 0 4px;
+      padding: 18px 14px 16px;
+      background: rgba(15,23,42,0.85);
       border-radius: 12px;
-      border: 1px dashed var(--border);
+      border: 1px solid var(--border);
     }
-    .timeline-title { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
-    .timeline-track {
-      position: relative;
-      height: 6px;
-      background: #334155;
-      border-radius: 99px;
-      margin: 26px 10px 18px;
-    }
-    .t-marker {
-      position: absolute;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: var(--muted);
-    }
-    .t-marker.now { background: var(--accent-3); box-shadow: 0 0 10px var(--accent-3); }
-    .t-marker.past { background: var(--accent); }
-    .t-marker.past2 { background: var(--accent-2); }
-    .t-bar {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      height: 10px;
-      border-radius: 99px;
-      background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
-      opacity: 0.85;
-    }
-    .t-labels {
+    .timeline-header {
       display: flex;
       justify-content: space-between;
-      font-size: 0.82rem;
-      color: var(--muted);
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
     }
-
-    /* Interactive Lego Builder */
-    .section-card {
-      margin-top: 32px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 28px;
-    }
-    .section-card h2 { font-size: 1.35rem; margin-bottom: 8px; }
-    .section-card > p { color: var(--muted); margin-bottom: 18px; font-size: 0.95rem; }
-
-    .controls {
+    .timeline-title { font-size: 0.84rem; font-weight: 600; color: #cbd5e1; }
+    .timeline-legend {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      font-size: 0.75rem;
+      color: var(--muted);
     }
-    .toggle-pill {
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .legend-bar { width: 16px; height: 5px; border-radius: 99px; display: inline-block; }
+
+    .tl-stage {
+      position: relative;
+      height: 118px;
+      margin: 8px 6px 6px;
+    }
+    /* Base axis */
+    .tl-axis {
+      position: absolute;
+      left: 0; right: 0;
+      top: 56px;
+      height: 4px;
+      background: #334155;
+      border-radius: 99px;
+    }
+    /* Arrowhead on right */
+    .tl-axis::after {
+      content: '';
+      position: absolute;
+      right: -2px;
+      top: -4px;
+      border-left: 8px solid #475569;
+      border-top: 6px solid transparent;
+      border-bottom: 6px solid transparent;
+    }
+
+    /* Highlighted duration bar */
+    .tl-bar {
+      position: absolute;
+      top: 53px;
+      height: 10px;
+      border-radius: 99px;
+      z-index: 1;
+    }
+    .tl-bar.purple-blue { background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+    .tl-bar.purple-green { background: linear-gradient(90deg, var(--accent-2), var(--accent-3)); }
+    .tl-bar.blue { background: var(--accent); opacity: 0.85; }
+
+    /* Point marker */
+    .tl-dot {
+      position: absolute;
+      top: 58px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      border: 2px solid #0f172a;
+    }
+    .tl-dot.blue { background: var(--accent); box-shadow: 0 0 10px rgba(56,189,248,0.65); }
+    .tl-dot.purple { background: var(--accent-2); box-shadow: 0 0 10px rgba(167,139,250,0.65); }
+    .tl-dot.green { background: var(--accent-3); box-shadow: 0 0 10px rgba(52,211,153,0.75); }
+    .tl-dot.yellow { background: var(--accent-4); box-shadow: 0 0 10px rgba(251,191,36,0.65); }
+
+    /* Callout labels locked directly above/below their coordinate */
+    .tl-tag {
+      position: absolute;
+      transform: translateX(-50%);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 8px;
+      z-index: 4;
+      white-space: nowrap;
+    }
+    .tl-tag.top { bottom: 68px; }
+    .tl-tag.bottom { top: 68px; }
+
+    .tl-pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid currentColor;
+      background: rgba(15,23,42,0.95);
+      line-height: 1.25;
+      text-align: center;
+    }
+    .tl-pill small {
+      display: block;
+      font-weight: 500;
+      opacity: 0.9;
+      font-size: 0.68rem;
+    }
+    .tl-stem {
+      width: 2px;
+      height: 12px;
+      background: currentColor;
+      opacity: 0.75;
+    }
+    .c-blue { color: var(--accent); }
+    .c-purple { color: var(--accent-2); }
+    .c-green { color: var(--accent-3); }
+    .c-yellow { color: var(--accent-4); }
+
+    /* Legend caption below timeline */
+    .tl-caption {
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px dashed #334155;
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .tl-caption strong { color: #e2e8f0; }
+
+    /* Interactive Lego Builder */
+    .section-card {
+      margin-top: 26px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 18px;
+    }
+    .section-card h2 { font-size: 1.28rem; margin-bottom: 6px; }
+    .section-card > p { color: var(--muted); margin-bottom: 14px; font-size: 0.92rem; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .toggle-pill {
+      display: flex; align-items: center; gap: 7px;
       background: rgba(15,23,42,0.7);
       border: 1px solid var(--border);
-      padding: 10px 14px;
-      border-radius: 10px;
-      cursor: pointer;
-      user-select: none;
+      padding: 8px 12px; border-radius: 10px;
+      cursor: pointer; user-select: none; font-size: 0.88rem;
       transition: all 0.15s ease;
     }
-    .toggle-pill input { accent-color: var(--accent); width: 16px; height: 16px; }
-    .toggle-pill.checked {
-      border-color: var(--accent);
-      background: rgba(56,189,248,0.12);
-    }
+    .toggle-pill input { accent-color: var(--accent); width: 15px; height: 15px; }
+    .toggle-pill.checked { border-color: var(--accent); background: rgba(56,189,248,0.12); }
     .builder-output {
       background: #0b1120;
       border: 1px solid var(--accent);
       border-radius: 12px;
-      padding: 20px;
+      padding: 18px 14px;
       text-align: center;
     }
-    .builder-sentence {
-      font-size: 1.45rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 6px;
-    }
-    .builder-formula {
-      font-size: 0.85rem;
-      color: var(--accent-2);
-      margin-bottom: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-    .builder-desc { font-size: 0.95rem; color: var(--text); }
+    .builder-sentence { font-size: 1.3rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+    .builder-formula { font-size: 0.82rem; color: var(--accent-2); margin-bottom: 6px; font-family: ui-monospace, Menlo, monospace; }
+    .builder-desc { font-size: 0.9rem; color: var(--text); }
 
-    /* Summary Table */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 14px;
-      font-size: 0.92rem;
-    }
-    th, td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
+    th, td { padding: 10px 10px; border-bottom: 1px solid var(--border); text-align: left; }
     th { color: var(--accent); background: rgba(15,23,42,0.5); }
     code {
       background: rgba(15,23,42,0.8);
-      padding: 2px 6px;
-      border-radius: 4px;
+      padding: 2px 5px; border-radius: 4px;
       color: var(--accent-3);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.88em;
+      font-family: ui-monospace, Menlo, monospace; font-size: 0.85em;
     }
-    .nav-footer {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 22px;
-    }
+    .nav-footer { display: flex; justify-content: space-between; margin-top: 18px; gap: 10px; }
     .nav-footer button {
-      background: var(--card-hover);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
+      background: var(--card-hover); color: var(--text);
+      border: 1px solid var(--border); padding: 9px 14px;
+      border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 0.88rem;
     }
-    .nav-footer button:hover:not(:disabled) {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
+    .nav-footer button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
     .nav-footer button:disabled { opacity: 0.35; cursor: not-allowed; }
   </style>
 </head>
@@ -292,33 +323,57 @@
     <div class="layer-panel active" id="layer-1">
       <span class="layer-badge">LAYER 1 · 基礎事實</span>
       <h2>簡單式：把動作當成「一個點」或「事實」</h2>
-      <p>這是最底層、成本最低的表達方式，只交代動作發生在哪個時間區塊，不講細節。</p>
+      <p>最底層、成本最低的表達方式，只交代動作發生在哪個時間區塊，不講細節。</p>
       <div class="examples">
         <div class="example-box">
-          <div class="en">I <span class="hl">eat</span> apples.</div>
-          <div class="zh">現在簡單式：我是吃蘋果的（習慣、事實）。</div>
+          <div class="en">I <span class="hl-green">eat</span> apples.</div>
+          <div class="zh">現在簡單式：習慣、事實。</div>
         </div>
         <div class="example-box">
-          <div class="en">I <span class="hl">ate</span> an apple.</div>
-          <div class="zh">過去簡單式：我吃了蘋果（發生在過去的一個獨立事件）。</div>
+          <div class="en">I <span class="hl-blue">ate</span> an apple.</div>
+          <div class="zh">過去簡單式：過去的單一事件。</div>
         </div>
         <div class="example-box">
-          <div class="en">I <span class="hl">will eat</span> an apple.</div>
-          <div class="zh">未來簡單式：我會吃蘋果。</div>
+          <div class="en">I <span class="hl-purple">will eat</span> an apple.</div>
+          <div class="zh">未來簡單式：未來會發生的事。</div>
         </div>
       </div>
+
       <div class="timeline-box">
-        <div class="timeline-title">視覺畫面：單一事件點</div>
-        <div class="timeline-track">
-          <div class="t-marker past" style="left: 35%;" title="ate"></div>
-          <div class="t-marker now" style="left: 70%;" title="Now"></div>
+        <div class="timeline-header">
+          <span class="timeline-title">視覺畫面：時間軸上的單一事件點</span>
+          <span class="timeline-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>過去事件</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--accent-3)"></span>現在</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--accent-2)"></span>未來</span>
+          </span>
         </div>
-        <div class="t-labels">
-          <span>過去 (ate)</span>
-          <span>現在 (Now)</span>
-          <span>未來 (will eat)</span>
+        <div class="tl-stage">
+          <div class="tl-axis"></div>
+
+          <div class="tl-dot blue" style="left: 20%;"></div>
+          <div class="tl-tag bottom c-blue" style="left: 20%;">
+            <div class="tl-stem"></div>
+            <div class="tl-pill">過去<small>ate</small></div>
+          </div>
+
+          <div class="tl-dot green" style="left: 50%;"></div>
+          <div class="tl-tag top c-green" style="left: 50%;">
+            <div class="tl-pill">現在 (Now)<small>eat</small></div>
+            <div class="tl-stem"></div>
+          </div>
+
+          <div class="tl-dot purple" style="left: 80%;"></div>
+          <div class="tl-tag bottom c-purple" style="left: 80%;">
+            <div class="tl-stem"></div>
+            <div class="tl-pill">未來<small>will eat</small></div>
+          </div>
+        </div>
+        <div class="tl-caption">
+          每個顏色都是一個<strong>獨立的時間點</strong>，彼此沒有拉出「持續線」或「因果影響」。
         </div>
       </div>
+
       <div class="pain-point">
         <strong>上一層哪裡不夠用？</strong><br>
         如果有人問「你昨天晚上八點在幹嘛？」，只說 <em>I ate dinner</em> 聽起來像八點「吃完」了，無法表達<strong>「八點那個瞬間，動作正在進行中」</strong>。
@@ -333,30 +388,55 @@
     <div class="layer-panel" id="layer-2">
       <span class="layer-badge">LAYER 2 · 加上 be + V-ing</span>
       <h2>進行式：把畫面「放大成一條線」</h2>
-      <p>為了表達「當下正在發生、還沒做完」，英文加上 <code>be</code>（定錨時間）+ <code>V-ing</code>（正在流動、持續中）。</p>
+      <p>為了表達「當下正在發生、還沒做完」，英文加上 <code>be</code>（定錨時間）+ <code>V-ing</code>（持續流動中）。</p>
       <div class="examples">
         <div class="example-box">
-          <div class="en">I <span class="hl">am eating</span>.</div>
+          <div class="en">I <span class="hl-green">am eating</span>.</div>
           <div class="zh">現在進行式：我現在正在吃，別吵我。</div>
         </div>
         <div class="example-box">
-          <div class="en">I <span class="hl">was eating</span> (when you called).</div>
+          <div class="en">I <span class="hl-purple">was eating</span> (when you <span class="hl-blue">called</span>).</div>
           <div class="zh">過去進行式：你打來的那個瞬間，我正在吃。</div>
         </div>
       </div>
+
       <div class="timeline-box">
-        <div class="timeline-title">視覺畫面：放大某個瞬間的持續狀態</div>
-        <div class="timeline-track">
-          <div class="t-bar" style="left: 20%; width: 30%;"></div>
-          <div class="t-marker past" style="left: 35%;" title="called"></div>
-          <div class="t-marker now" style="left: 75%;" title="Now"></div>
+        <div class="timeline-header">
+          <span class="timeline-title">視覺畫面：放大某個瞬間的持續狀態</span>
+          <span class="timeline-legend">
+            <span class="legend-item"><span class="legend-bar" style="background:linear-gradient(90deg,var(--accent-2),var(--accent))"></span>持續動作</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--accent)"></span>切入點</span>
+          </span>
         </div>
-        <div class="t-labels">
-          <span>過去持續中 (was eating)</span>
-          <span>你打來 (called)</span>
-          <span>現在 (Now)</span>
+        <div class="tl-stage">
+          <div class="tl-axis"></div>
+
+          <!-- Duration bar for was eating -->
+          <div class="tl-bar purple-blue" style="left: 12%; width: 44%;"></div>
+          <div class="tl-tag top c-purple" style="left: 34%;">
+            <div class="tl-pill">過去持續中<small>was eating</small></div>
+            <div class="tl-stem"></div>
+          </div>
+
+          <!-- Point for called -->
+          <div class="tl-dot blue" style="left: 34%;"></div>
+          <div class="tl-tag bottom c-blue" style="left: 34%;">
+            <div class="tl-stem"></div>
+            <div class="tl-pill">你打來的瞬間<small>when you called</small></div>
+          </div>
+
+          <!-- Now marker -->
+          <div class="tl-dot green" style="left: 80%;"></div>
+          <div class="tl-tag top c-green" style="left: 80%;">
+            <div class="tl-pill">現在<small>Now</small></div>
+            <div class="tl-stem"></div>
+          </div>
+        </div>
+        <div class="tl-caption">
+          <strong>紫色長條</strong>是背景正在進行的 <code>was eating</code>；<strong>藍點</strong>是突然插進來的 <code>called</code>；兩者交疊在同一個過去瞬間。
         </div>
       </div>
+
       <div class="pain-point">
         <strong>上一層哪裡不夠用？</strong><br>
         現在能講「點」跟「線」了。但如果你想表達：<strong>「這件事已經做完了，而且結果影響到現在」</strong>，用過去簡單式只會讓對方覺得那是昨天的陳年往事，跟現在無關。
@@ -374,27 +454,46 @@
       <p>英文用 <code>have</code>（擁有）+ <code>p.p.</code>（做完的結果），把鏡頭釘在「現在」，強調「我現在擁有這個結果」。</p>
       <div class="examples">
         <div class="example-box">
-          <div class="en">I <span class="hl2">have eaten</span>.</div>
-          <div class="zh">我已經吃完了（潛台詞：我現在不餓，不用幫我買飯）。</div>
+          <div class="en">I <span class="hl-purple">have eaten</span>.</div>
+          <div class="zh">我已經吃完了（潛台詞：<span class="hl-green">我現在不餓</span>，不用幫我買飯）。</div>
         </div>
         <div class="example-box">
-          <div class="en">I <span class="hl2">have lost</span> my key.</div>
+          <div class="en">I <span class="hl-purple">have lost</span> my key.</div>
           <div class="zh">對比過去式 <em>I lost my key</em>：現在完成式代表<strong>我現在還進不了門</strong>。</div>
         </div>
       </div>
+
       <div class="timeline-box">
-        <div class="timeline-title">視覺畫面：過去完成，但影響延伸到現在</div>
-        <div class="timeline-track">
-          <div class="t-bar" style="left: 30%; width: 45%;"></div>
-          <div class="t-marker past2" style="left: 30%;"></div>
-          <div class="t-marker now" style="left: 75%;"></div>
+        <div class="timeline-header">
+          <span class="timeline-title">視覺畫面：過去完成，影響延伸到現在</span>
         </div>
-        <div class="t-labels">
-          <span>動作發生/完成</span>
-          <span>成果一路保留</span>
-          <span>現在 (Now)</span>
+        <div class="tl-stage">
+          <div class="tl-axis"></div>
+
+          <div class="tl-bar purple-green" style="left: 25%; width: 52%;"></div>
+
+          <div class="tl-dot purple" style="left: 25%;"></div>
+          <div class="tl-tag bottom c-purple" style="left: 25%;">
+            <div class="tl-stem"></div>
+            <div class="tl-pill">動作發生/完成<small>have eaten</small></div>
+          </div>
+
+          <div class="tl-tag top c-purple" style="left: 51%;">
+            <div class="tl-pill">成果一路保留<small>影響還在</small></div>
+            <div class="tl-stem"></div>
+          </div>
+
+          <div class="tl-dot green" style="left: 77%;"></div>
+          <div class="tl-tag bottom c-green" style="left: 77%;">
+            <div class="tl-stem"></div>
+            <div class="tl-pill">現在 (Now)<small>所以我現在不餓</small></div>
+          </div>
+        </div>
+        <div class="tl-caption">
+          鏡頭停在<strong>綠點 (Now)</strong>，往回看<strong>紫點</strong>做完的這件事，中間的<strong>漸層線</strong>代表成果還保留著。
         </div>
       </div>
+
       <div class="pain-point">
         <strong>上一層哪裡不夠用？</strong><br>
         如果故事背景<strong>整個都在過去</strong>，而且同時發生了兩件事，你必須區分「誰先誰後」。只用兩個過去式容易讓人誤會成「一前一後剛開始」。
@@ -412,23 +511,43 @@
       <p>把鏡頭拉回過去的某個點，用 <code>had + p.p.</code> 表示「在那個過去事件發生<strong>之前</strong>，這件事早就已經完成了」。</p>
       <div class="examples">
         <div class="example-box">
-          <div class="en">When I arrived, he <span class="hl2">had eaten</span>.</div>
+          <div class="en">When I <span class="hl-blue">arrived</span>, he <span class="hl-purple">had eaten</span>.</div>
           <div class="zh">我抵達的時候，他早就已經吃完了。</div>
         </div>
       </div>
+
       <div class="timeline-box">
-        <div class="timeline-title">視覺畫面：過去的過去 ➔ 過去 ➔ 現在</div>
-        <div class="timeline-track">
-          <div class="t-marker past2" style="left: 20%;"></div>
-          <div class="t-marker past" style="left: 50%;"></div>
-          <div class="t-marker now" style="left: 80%;"></div>
+        <div class="timeline-header">
+          <span class="timeline-title">視覺畫面：過去的過去 ➔ 過去 ➔ 現在</span>
         </div>
-        <div class="t-labels">
-          <span>他吃完 (had eaten)</span>
-          <span>我抵達 (arrived)</span>
-          <span>現在 (Now)</span>
+        <div class="tl-stage">
+          <div class="tl-axis"></div>
+
+          <div class="tl-bar purple-blue" style="left: 18%; width: 32%;"></div>
+
+          <div class="tl-dot purple" style="left: 18%;"></div>
+          <div class="tl-tag top c-purple" style="left: 18%;">
+            <div class="tl-pill">① 先發生<small>had eaten</small></div>
+            <div class="tl-stem"></div>
+          </div>
+
+          <div class="tl-dot blue" style="left: 50%;"></div>
+          <div class="tl-tag bottom c-blue" style="left: 50%;">
+            <div class="tl-stem"></div>
+            <div class="tl-pill">② 後發生<small>I arrived</small></div>
+          </div>
+
+          <div class="tl-dot green" style="left: 82%;"></div>
+          <div class="tl-tag top c-green" style="left: 82%;">
+            <div class="tl-pill">現在<small>Now</small></div>
+            <div class="tl-stem"></div>
+          </div>
+        </div>
+        <div class="tl-caption">
+          兩個事件都在過去：<strong>① 紫點 (had eaten)</strong> 發生在 <strong>② 藍點 (arrived)</strong> 之前，所以我們用 <code>had</code> 標出先後。
         </div>
       </div>
+
       <div class="pain-point">
         <strong>上一層哪裡不夠用？</strong><br>
         有時候一件事從過去一路做到現在（或過去某點），但<strong>它還沒結束，而且你想強調「過程有多久、有多累」</strong>。
@@ -446,22 +565,42 @@
       <p>把第 3 層（完成）與第 2 層（進行）疊加起來：<code>have/had + been + V-ing</code>，情緒感與持續感最強。</p>
       <div class="examples">
         <div class="example-box">
-          <div class="en">I <span class="hl2">have been</span> <span class="hl">waiting</span> for two hours!</div>
-          <div class="zh">我已經等了兩個小時了！（潛台詞：而且我<strong>現在還在等</strong>，我很不爽）</div>
+          <div class="en">I <span class="hl-purple">have been</span> <span class="hl-blue">waiting</span> for two hours!</div>
+          <div class="zh">我已經等了兩個小時了！（潛台詞：而且我<span class="hl-green">現在還在等</span>，我很不爽）</div>
         </div>
       </div>
+
       <div class="timeline-box">
-        <div class="timeline-title">視覺畫面：一路持續到現在且尚未停止</div>
-        <div class="timeline-track">
-          <div class="t-bar" style="left: 20%; width: 60%;"></div>
-          <div class="t-marker now" style="left: 80%;"></div>
+        <div class="timeline-header">
+          <span class="timeline-title">視覺畫面：一路持續到現在且尚未停止</span>
         </div>
-        <div class="t-labels">
-          <span>兩小時前開始等</span>
-          <span>一路沒停</span>
-          <span>現在還在等 (Now)</span>
+        <div class="tl-stage">
+          <div class="tl-axis"></div>
+
+          <div class="tl-bar purple-green" style="left: 18%; width: 62%;"></div>
+
+          <div class="tl-dot purple" style="left: 18%;"></div>
+          <div class="tl-tag bottom c-purple" style="left: 18%;">
+            <div class="tl-stem"></div>
+            <div class="tl-pill">兩小時前開始<small>start</small></div>
+          </div>
+
+          <div class="tl-tag top c-blue" style="left: 49%;">
+            <div class="tl-pill">一路沒停 (for 2 hrs)<small>have been waiting</small></div>
+            <div class="tl-stem"></div>
+          </div>
+
+          <div class="tl-dot green" style="left: 80%;"></div>
+          <div class="tl-tag bottom c-green" style="left: 80%;">
+            <div class="tl-stem"></div>
+            <div class="tl-pill">現在還在等<small>Now</small></div>
+          </div>
+        </div>
+        <div class="tl-caption">
+          整條<strong>漸層粗線</strong>從起點一路畫到 <strong>Now</strong> 還沒斷掉，強調「持續時間很長、情緒累積中」。
         </div>
       </div>
+
       <div class="pain-point">
         <strong>上一層哪裡不夠用？</strong><br>
         前面的 1～5 層都是「主動」。但當「誰做的」不重要，或我們只關心<strong>「承受動作的那個東西後來怎麼了」</strong>，就需要換主角。
@@ -479,18 +618,50 @@
       <p>把受詞搬到最前面，用 <code>be 動詞</code>（負責扛時態）+ <code>p.p.</code>（負責表達「被……／承受動作」）。</p>
       <div class="examples">
         <div class="example-box">
-          <div class="en">The apple <span class="hl3">is eaten</span>.</div>
+          <div class="en">The apple <span class="hl-green">is eaten</span>.</div>
           <div class="zh">現在被動：蘋果（現在）被吃了。</div>
         </div>
         <div class="example-box">
-          <div class="en">The apple <span class="hl3">was eaten</span>.</div>
+          <div class="en">The apple <span class="hl-blue">was eaten</span>.</div>
           <div class="zh">過去被動：蘋果之前被吃了。</div>
         </div>
         <div class="example-box">
-          <div class="en">The apple <span class="hl2">has</span> <span class="hl3">been eaten</span>.</div>
+          <div class="en">The apple <span class="hl-purple">has</span> <span class="hl-green">been eaten</span>.</div>
           <div class="zh">現在完成被動（第 3 層 + 第 6 層合體）：蘋果<strong>已經</strong>被吃掉了，現在空空如也。</div>
         </div>
       </div>
+
+      <div class="timeline-box">
+        <div class="timeline-header">
+          <span class="timeline-title">視覺畫面：視角翻轉（以承受者 The apple 當主角）</span>
+        </div>
+        <div class="tl-stage">
+          <div class="tl-axis"></div>
+
+          <div class="tl-bar purple-green" style="left: 24%; width: 52%;"></div>
+
+          <div class="tl-dot purple" style="left: 24%;"></div>
+          <div class="tl-tag bottom c-purple" style="left: 24%;">
+            <div class="tl-stem"></div>
+            <div class="tl-pill">被吃掉的動作<small>was eaten</small></div>
+          </div>
+
+          <div class="tl-tag top c-green" style="left: 50%;">
+            <div class="tl-pill">成果：現在是空的<small>has been eaten</small></div>
+            <div class="tl-stem"></div>
+          </div>
+
+          <div class="tl-dot green" style="left: 76%;"></div>
+          <div class="tl-tag bottom c-green" style="left: 76%;">
+            <div class="tl-stem"></div>
+            <div class="tl-pill">現在狀態<small>Now</small></div>
+          </div>
+        </div>
+        <div class="tl-caption">
+          <code>be 動詞</code> 負責把時間釘在對應位置（is / was / has been），<code>eaten</code> 則表達蘋果承受了動作。
+        </div>
+      </div>
+
       <div class="nav-footer">
         <button onclick="switchLayer(5)">← 上一層</button>
         <button disabled>已是最後一層 ✓</button>
@@ -534,36 +705,12 @@
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>基本事實（點）</td>
-            <td>動詞本身</td>
-            <td><code>ate</code>（吃了）</td>
-          </tr>
-          <tr>
-            <td><strong>正在進行（放大畫面）</strong></td>
-            <td><code>be</code> + <code>V-ing</code></td>
-            <td><code>was eating</code>（當時正在吃）</td>
-          </tr>
-          <tr>
-            <td><strong>結果保留到現在（成果）</strong></td>
-            <td><code>have/has</code> + <code>p.p.</code></td>
-            <td><code>have eaten</code>（已吃完，現在不餓）</td>
-          </tr>
-          <tr>
-            <td><strong>比另一件過去的事更早</strong></td>
-            <td><code>had</code> + <code>p.p.</code></td>
-            <td><code>had eaten</code>（早就吃完了）</td>
-          </tr>
-          <tr>
-            <td><strong>一路做到現在、強調持續</strong></td>
-            <td><code>have been</code> + <code>V-ing</code></td>
-            <td><code>have been eating</code>（一直在吃）</td>
-          </tr>
-          <tr>
-            <td><strong>改用東西當主角（被動）</strong></td>
-            <td><code>be</code> + <code>p.p.</code></td>
-            <td><code>was eaten</code>（被吃掉了）</td>
-          </tr>
+          <tr><td>基本事實（點）</td><td>動詞本身</td><td><code>ate</code>（吃了）</td></tr>
+          <tr><td><strong>正在進行（放大畫面）</strong></td><td><code>be</code> + <code>V-ing</code></td><td><code>was eating</code>（當時正在吃）</td></tr>
+          <tr><td><strong>結果保留到現在（成果）</strong></td><td><code>have/has</code> + <code>p.p.</code></td><td><code>have eaten</code>（已吃完，現在不餓）</td></tr>
+          <tr><td><strong>比另一件過去的事更早</strong></td><td><code>had</code> + <code>p.p.</code></td><td><code>had eaten</code>（早就吃完了）</td></tr>
+          <tr><td><strong>一路做到現在、強調持續</strong></td><td><code>have been</code> + <code>V-ing</code></td><td><code>have been eating</code>（一直在吃）</td></tr>
+          <tr><td><strong>改用東西當主角（被動）</strong></td><td><code>be</code> + <code>p.p.</code></td><td><code>was eaten</code>（被吃掉了）</td></tr>
         </tbody>
       </table>
     </div>
@@ -582,7 +729,6 @@
       btn.addEventListener('click', () => switchLayer(Number(btn.dataset.layer)));
     });
 
-    // Lego Builder Logic
     const past = document.getElementById('chk-past');
     const perf = document.getElementById('chk-perf');
     const prog = document.getElementById('chk-prog');
@@ -613,7 +759,6 @@
       document.getElementById('out-formula').textContent = formula;
       document.getElementById('out-sentence').textContent = sentence;
       document.getElementById('out-desc').textContent = desc;
-
       [['past', past], ['perf', perf], ['prog', prog], ['pass', pass]].forEach(([id, el]) => {
         document.getElementById(`lbl-${id}`).classList.toggle('checked', el.checked);
       });
