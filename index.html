@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英文時態底層邏輯：互動式樂高組裝教學</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #263449;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --accent-3: #34d399;
+      --accent-4: #fbbf24;
+      --accent-5: #f87171;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 60px;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 28px 20px;
+      background: linear-gradient(135deg, rgba(56,189,248,0.12), rgba(167,139,250,0.12));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    header h1 {
+      font-size: 1.9rem;
+      margin-bottom: 10px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    header p { color: var(--muted); font-size: 1rem; }
+
+    /* Interactive Tabs */
+    .layer-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 24px;
+    }
+    .layer-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .layer-btn:hover { background: var(--card-hover); color: var(--text); }
+    .layer-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+      box-shadow: 0 0 16px rgba(56,189,248,0.35);
+    }
+
+    /* Layer Card */
+    .layer-panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      animation: fadeIn 0.28s ease;
+    }
+    .layer-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .layer-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(56,189,248,0.15);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .layer-panel h2 { font-size: 1.45rem; margin-bottom: 12px; }
+    .pain-point {
+      background: rgba(251,191,36,0.08);
+      border-left: 4px solid var(--accent-4);
+      padding: 14px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 16px 0;
+      font-size: 0.95rem;
+    }
+    .pain-point strong { color: var(--accent-4); }
+
+    .examples {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+    .example-box {
+      background: rgba(15,23,42,0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+    }
+    .en {
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .en span.hl { color: var(--accent); }
+    .en span.hl2 { color: var(--accent-2); }
+    .en span.hl3 { color: var(--accent-3); }
+    .zh { color: var(--muted); font-size: 0.92rem; }
+
+    /* Visual Timeline */
+    .timeline-box {
+      margin: 22px 0 8px;
+      padding: 18px;
+      background: rgba(15,23,42,0.8);
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+    }
+    .timeline-title { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; }
+    .timeline-track {
+      position: relative;
+      height: 6px;
+      background: #334155;
+      border-radius: 99px;
+      margin: 26px 10px 18px;
+    }
+    .t-marker {
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .t-marker.now { background: var(--accent-3); box-shadow: 0 0 10px var(--accent-3); }
+    .t-marker.past { background: var(--accent); }
+    .t-marker.past2 { background: var(--accent-2); }
+    .t-bar {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 10px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent-3));
+      opacity: 0.85;
+    }
+    .t-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Lego Builder */
+    .section-card {
+      margin-top: 32px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .section-card h2 { font-size: 1.35rem; margin-bottom: 8px; }
+    .section-card > p { color: var(--muted); margin-bottom: 18px; font-size: 0.95rem; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .toggle-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15,23,42,0.7);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.15s ease;
+    }
+    .toggle-pill input { accent-color: var(--accent); width: 16px; height: 16px; }
+    .toggle-pill.checked {
+      border-color: var(--accent);
+      background: rgba(56,189,248,0.12);
+    }
+    .builder-output {
+      background: #0b1120;
+      border: 1px solid var(--accent);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+    }
+    .builder-sentence {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .builder-formula {
+      font-size: 0.85rem;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .builder-desc { font-size: 0.95rem; color: var(--text); }
+
+    /* Summary Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.92rem;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th { color: var(--accent); background: rgba(15,23,42,0.5); }
+    code {
+      background: rgba(15,23,42,0.8);
+      padding: 2px 6px;
+      border-radius: 4px;
+      color: var(--accent-3);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88em;
+    }
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 22px;
+    }
+    .nav-footer button {
+      background: var(--card-hover);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .nav-footer button:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .nav-footer button:disabled { opacity: 0.35; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>英文時態底層邏輯：互動式樂高組裝課</h1>
+      <p>不背 12 種死公式，從「為什麼上一層不夠用？」一層層組裝出母語者的表達系統。</p>
+    </header>
+
+    <div class="layer-nav" id="layerNav">
+      <button class="layer-btn active" data-layer="1">第 1 層：簡單式 (點)</button>
+      <button class="layer-btn" data-layer="2">第 2 層：進行式 (線)</button>
+      <button class="layer-btn" data-layer="3">第 3 層：現在完成 (成果)</button>
+      <button class="layer-btn" data-layer="4">第 4 層：過去完成 (更早)</button>
+      <button class="layer-btn" data-layer="5">第 5 層：完成進行 (持續)</button>
+      <button class="layer-btn" data-layer="6">第 6 層：被動語態 (換主角)</button>
+    </div>
+
+    <!-- Layer 1 -->
+    <div class="layer-panel active" id="layer-1">
+      <span class="layer-badge">LAYER 1 · 基礎事實</span>
+      <h2>簡單式：把動作當成「一個點」或「事實」</h2>
+      <p>這是最底層、成本最低的表達方式，只交代動作發生在哪個時間區塊，不講細節。</p>
+      <div class="examples">
+        <div class="example-box">
+          <div class="en">I <span class="hl">eat</span> apples.</div>
+          <div class="zh">現在簡單式：我是吃蘋果的（習慣、事實）。</div>
+        </div>
+        <div class="example-box">
+          <div class="en">I <span class="hl">ate</span> an apple.</div>
+          <div class="zh">過去簡單式：我吃了蘋果（發生在過去的一個獨立事件）。</div>
+        </div>
+        <div class="example-box">
+          <div class="en">I <span class="hl">will eat</span> an apple.</div>
+          <div class="zh">未來簡單式：我會吃蘋果。</div>
+        </div>
+      </div>
+      <div class="timeline-box">
+        <div class="timeline-title">視覺畫面：單一事件點</div>
+        <div class="timeline-track">
+          <div class="t-marker past" style="left: 35%;" title="ate"></div>
+          <div class="t-marker now" style="left: 70%;" title="Now"></div>
+        </div>
+        <div class="t-labels">
+          <span>過去 (ate)</span>
+          <span>現在 (Now)</span>
+          <span>未來 (will eat)</span>
+        </div>
+      </div>
+      <div class="pain-point">
+        <strong>上一層哪裡不夠用？</strong><br>
+        如果有人問「你昨天晚上八點在幹嘛？」，只說 <em>I ate dinner</em> 聽起來像八點「吃完」了，無法表達<strong>「八點那個瞬間，動作正在進行中」</strong>。
+      </div>
+      <div class="nav-footer">
+        <button disabled>← 上一層</button>
+        <button onclick="switchLayer(2)">下一層：進行式 →</button>
+      </div>
+    </div>
+
+    <!-- Layer 2 -->
+    <div class="layer-panel" id="layer-2">
+      <span class="layer-badge">LAYER 2 · 加上 be + V-ing</span>
+      <h2>進行式：把畫面「放大成一條線」</h2>
+      <p>為了表達「當下正在發生、還沒做完」，英文加上 <code>be</code>（定錨時間）+ <code>V-ing</code>（正在流動、持續中）。</p>
+      <div class="examples">
+        <div class="example-box">
+          <div class="en">I <span class="hl">am eating</span>.</div>
+          <div class="zh">現在進行式：我現在正在吃，別吵我。</div>
+        </div>
+        <div class="example-box">
+          <div class="en">I <span class="hl">was eating</span> (when you called).</div>
+          <div class="zh">過去進行式：你打來的那個瞬間，我正在吃。</div>
+        </div>
+      </div>
+      <div class="timeline-box">
+        <div class="timeline-title">視覺畫面：放大某個瞬間的持續狀態</div>
+        <div class="timeline-track">
+          <div class="t-bar" style="left: 20%; width: 30%;"></div>
+          <div class="t-marker past" style="left: 35%;" title="called"></div>
+          <div class="t-marker now" style="left: 75%;" title="Now"></div>
+        </div>
+        <div class="t-labels">
+          <span>過去持續中 (was eating)</span>
+          <span>你打來 (called)</span>
+          <span>現在 (Now)</span>
+        </div>
+      </div>
+      <div class="pain-point">
+        <strong>上一層哪裡不夠用？</strong><br>
+        現在能講「點」跟「線」了。但如果你想表達：<strong>「這件事已經做完了，而且結果影響到現在」</strong>，用過去簡單式只會讓對方覺得那是昨天的陳年往事，跟現在無關。
+      </div>
+      <div class="nav-footer">
+        <button onclick="switchLayer(1)">← 上一層</button>
+        <button onclick="switchLayer(3)">下一層：現在完成 →</button>
+      </div>
+    </div>
+
+    <!-- Layer 3 -->
+    <div class="layer-panel" id="layer-3">
+      <span class="layer-badge">LAYER 3 · 加上 have/has + p.p.</span>
+      <h2>現在完成式：把過去的成果「打包帶到現在」</h2>
+      <p>英文用 <code>have</code>（擁有）+ <code>p.p.</code>（做完的結果），把鏡頭釘在「現在」，強調「我現在擁有這個結果」。</p>
+      <div class="examples">
+        <div class="example-box">
+          <div class="en">I <span class="hl2">have eaten</span>.</div>
+          <div class="zh">我已經吃完了（潛台詞：我現在不餓，不用幫我買飯）。</div>
+        </div>
+        <div class="example-box">
+          <div class="en">I <span class="hl2">have lost</span> my key.</div>
+          <div class="zh">對比過去式 <em>I lost my key</em>：現在完成式代表<strong>我現在還進不了門</strong>。</div>
+        </div>
+      </div>
+      <div class="timeline-box">
+        <div class="timeline-title">視覺畫面：過去完成，但影響延伸到現在</div>
+        <div class="timeline-track">
+          <div class="t-bar" style="left: 30%; width: 45%;"></div>
+          <div class="t-marker past2" style="left: 30%;"></div>
+          <div class="t-marker now" style="left: 75%;"></div>
+        </div>
+        <div class="t-labels">
+          <span>動作發生/完成</span>
+          <span>成果一路保留</span>
+          <span>現在 (Now)</span>
+        </div>
+      </div>
+      <div class="pain-point">
+        <strong>上一層哪裡不夠用？</strong><br>
+        如果故事背景<strong>整個都在過去</strong>，而且同時發生了兩件事，你必須區分「誰先誰後」。只用兩個過去式容易讓人誤會成「一前一後剛開始」。
+      </div>
+      <div class="nav-footer">
+        <button onclick="switchLayer(2)">← 上一層</button>
+        <button onclick="switchLayer(4)">下一層：過去完成 →</button>
+      </div>
+    </div>
+
+    <!-- Layer 4 -->
+    <div class="layer-panel" id="layer-4">
+      <span class="layer-badge">LAYER 4 · 把 have 變成 had</span>
+      <h2>過去完成式：建立「過去的過去」的先後順序</h2>
+      <p>把鏡頭拉回過去的某個點，用 <code>had + p.p.</code> 表示「在那個過去事件發生<strong>之前</strong>，這件事早就已經完成了」。</p>
+      <div class="examples">
+        <div class="example-box">
+          <div class="en">When I arrived, he <span class="hl2">had eaten</span>.</div>
+          <div class="zh">我抵達的時候，他早就已經吃完了。</div>
+        </div>
+      </div>
+      <div class="timeline-box">
+        <div class="timeline-title">視覺畫面：過去的過去 ➔ 過去 ➔ 現在</div>
+        <div class="timeline-track">
+          <div class="t-marker past2" style="left: 20%;"></div>
+          <div class="t-marker past" style="left: 50%;"></div>
+          <div class="t-marker now" style="left: 80%;"></div>
+        </div>
+        <div class="t-labels">
+          <span>他吃完 (had eaten)</span>
+          <span>我抵達 (arrived)</span>
+          <span>現在 (Now)</span>
+        </div>
+      </div>
+      <div class="pain-point">
+        <strong>上一層哪裡不夠用？</strong><br>
+        有時候一件事從過去一路做到現在（或過去某點），但<strong>它還沒結束，而且你想強調「過程有多久、有多累」</strong>。
+      </div>
+      <div class="nav-footer">
+        <button onclick="switchLayer(3)">← 上一層</button>
+        <button onclick="switchLayer(5)">下一層：完成進行 →</button>
+      </div>
+    </div>
+
+    <!-- Layer 5 -->
+    <div class="layer-panel" id="layer-5">
+      <span class="layer-badge">LAYER 5 · 完成 + 進行 疊加</span>
+      <h2>完成進行式：強調「從過去做到現在，而且還在繼續」</h2>
+      <p>把第 3 層（完成）與第 2 層（進行）疊加起來：<code>have/had + been + V-ing</code>，情緒感與持續感最強。</p>
+      <div class="examples">
+        <div class="example-box">
+          <div class="en">I <span class="hl2">have been</span> <span class="hl">waiting</span> for two hours!</div>
+          <div class="zh">我已經等了兩個小時了！（潛台詞：而且我<strong>現在還在等</strong>，我很不爽）</div>
+        </div>
+      </div>
+      <div class="timeline-box">
+        <div class="timeline-title">視覺畫面：一路持續到現在且尚未停止</div>
+        <div class="timeline-track">
+          <div class="t-bar" style="left: 20%; width: 60%;"></div>
+          <div class="t-marker now" style="left: 80%;"></div>
+        </div>
+        <div class="t-labels">
+          <span>兩小時前開始等</span>
+          <span>一路沒停</span>
+          <span>現在還在等 (Now)</span>
+        </div>
+      </div>
+      <div class="pain-point">
+        <strong>上一層哪裡不夠用？</strong><br>
+        前面的 1～5 層都是「主動」。但當「誰做的」不重要，或我們只關心<strong>「承受動作的那個東西後來怎麼了」</strong>，就需要換主角。
+      </div>
+      <div class="nav-footer">
+        <button onclick="switchLayer(4)">← 上一層</button>
+        <button onclick="switchLayer(6)">下一層：被動語態 →</button>
+      </div>
+    </div>
+
+    <!-- Layer 6 -->
+    <div class="layer-panel" id="layer-6">
+      <span class="layer-badge">LAYER 6 · 加上 be + p.p.</span>
+      <h2>被動語態：轉換視角，改用「東西／承受者」當主角</h2>
+      <p>把受詞搬到最前面，用 <code>be 動詞</code>（負責扛時態）+ <code>p.p.</code>（負責表達「被……／承受動作」）。</p>
+      <div class="examples">
+        <div class="example-box">
+          <div class="en">The apple <span class="hl3">is eaten</span>.</div>
+          <div class="zh">現在被動：蘋果（現在）被吃了。</div>
+        </div>
+        <div class="example-box">
+          <div class="en">The apple <span class="hl3">was eaten</span>.</div>
+          <div class="zh">過去被動：蘋果之前被吃了。</div>
+        </div>
+        <div class="example-box">
+          <div class="en">The apple <span class="hl2">has</span> <span class="hl3">been eaten</span>.</div>
+          <div class="zh">現在完成被動（第 3 層 + 第 6 層合體）：蘋果<strong>已經</strong>被吃掉了，現在空空如也。</div>
+        </div>
+      </div>
+      <div class="nav-footer">
+        <button onclick="switchLayer(5)">← 上一層</button>
+        <button disabled>已是最後一層 ✓</button>
+      </div>
+    </div>
+
+    <!-- Interactive Lego Builder -->
+    <div class="section-card">
+      <h2>互動式時態樂高組裝器</h2>
+      <p>勾選你想傳達的額外資訊，看看英文怎麼把積木一塊塊疊上去：</p>
+      <div class="controls">
+        <label class="toggle-pill" id="lbl-past">
+          <input type="checkbox" id="chk-past" /> 時間在過去 (Past)
+        </label>
+        <label class="toggle-pill" id="lbl-perf">
+          <input type="checkbox" id="chk-perf" /> 強調完成/成果 (have + p.p.)
+        </label>
+        <label class="toggle-pill" id="lbl-prog">
+          <input type="checkbox" id="chk-prog" /> 強調進行中 (be + V-ing)
+        </label>
+        <label class="toggle-pill" id="lbl-pass">
+          <input type="checkbox" id="chk-pass" /> 換成東西當主角 (被動 be + p.p.)
+        </label>
+      </div>
+      <div class="builder-output">
+        <div class="builder-formula" id="out-formula">簡單式 · 現在主動</div>
+        <div class="builder-sentence" id="out-sentence">I eat the apple.</div>
+        <div class="builder-desc" id="out-desc">基本事實或習慣：我吃蘋果。</div>
+      </div>
+    </div>
+
+    <!-- Summary Table -->
+    <div class="section-card">
+      <h2>總表速查：樂高積木對照</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>你想多傳達的資訊</th>
+            <th>要加的積木</th>
+            <th>例子 (eat)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>基本事實（點）</td>
+            <td>動詞本身</td>
+            <td><code>ate</code>（吃了）</td>
+          </tr>
+          <tr>
+            <td><strong>正在進行（放大畫面）</strong></td>
+            <td><code>be</code> + <code>V-ing</code></td>
+            <td><code>was eating</code>（當時正在吃）</td>
+          </tr>
+          <tr>
+            <td><strong>結果保留到現在（成果）</strong></td>
+            <td><code>have/has</code> + <code>p.p.</code></td>
+            <td><code>have eaten</code>（已吃完，現在不餓）</td>
+          </tr>
+          <tr>
+            <td><strong>比另一件過去的事更早</strong></td>
+            <td><code>had</code> + <code>p.p.</code></td>
+            <td><code>had eaten</code>（早就吃完了）</td>
+          </tr>
+          <tr>
+            <td><strong>一路做到現在、強調持續</strong></td>
+            <td><code>have been</code> + <code>V-ing</code></td>
+            <td><code>have been eating</code>（一直在吃）</td>
+          </tr>
+          <tr>
+            <td><strong>改用東西當主角（被動）</strong></td>
+            <td><code>be</code> + <code>p.p.</code></td>
+            <td><code>was eaten</code>（被吃掉了）</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.layer-btn');
+    const panels = document.querySelectorAll('.layer-panel');
+
+    function switchLayer(num) {
+      buttons.forEach(b => b.classList.toggle('active', Number(b.dataset.layer) === num));
+      panels.forEach((p, idx) => p.classList.toggle('active', idx + 1 === num));
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => switchLayer(Number(btn.dataset.layer)));
+    });
+
+    // Lego Builder Logic
+    const past = document.getElementById('chk-past');
+    const perf = document.getElementById('chk-perf');
+    const prog = document.getElementById('chk-prog');
+    const pass = document.getElementById('chk-pass');
+
+    const map = {
+      "0000": ["現在簡單式（主動）", "I eat the apple.", "基本事實或習慣：我吃蘋果。"],
+      "1000": ["過去簡單式（主動）", "I ate the apple.", "發生在過去的一個獨立事件：我吃了蘋果。"],
+      "0010": ["現在進行式（主動）", "I am eating the apple.", "當下正在進行中，還沒吃完。"],
+      "1010": ["過去進行式（主動）", "I was eating the apple.", "過去某個瞬間，我正在吃這顆蘋果。"],
+      "0100": ["現在完成式（主動）", "I have eaten the apple.", "我已經吃完了（結果保留到現在：現在沒得吃了）。"],
+      "1100": ["過去完成式（主動）", "I had eaten the apple.", "在另一件過去的事發生之前，我早就已經吃完了。"],
+      "0110": ["現在完成進行式（主動）", "I have been eating the apple.", "我從剛才一路吃到現在，還在吃。"],
+      "1110": ["過去完成進行式（主動）", "I had been eating the apple.", "在過去那個時間點之前，我一直都在吃。"],
+      "0001": ["現在簡單式（被動）", "The apple is eaten.", "蘋果（現在）被吃了。"],
+      "1001": ["過去簡單式（被動）", "The apple was eaten.", "蘋果之前被吃了。"],
+      "0011": ["現在進行式（被動）", "The apple is being eaten.", "蘋果現在正在被吃掉。"],
+      "1011": ["過去進行式（被動）", "The apple was being eaten.", "過去某個瞬間，蘋果正在被吃掉。"],
+      "0101": ["現在完成式（被動）", "The apple has been eaten.", "蘋果已經被吃掉了（強調現在空空如也）。"],
+      "1101": ["過去完成式（被動）", "The apple had been eaten.", "在過去那個時間點之前，蘋果早就被吃掉了。"],
+      "0111": ["現在完成進行式（被動·少用）", "The apple has been being eaten.", "（文法成立，但母語者通常避免疊加太多層）"],
+      "1111": ["過去完成進行式（被動·少用）", "The apple had been being eaten.", "（文法成立，但實務上幾乎不用，會換句話說）"]
+    };
+
+    function updateBuilder() {
+      const key = `${past.checked?1:0}${perf.checked?1:0}${prog.checked?1:0}${pass.checked?1:0}`;
+      const [formula, sentence, desc] = map[key];
+      document.getElementById('out-formula').textContent = formula;
+      document.getElementById('out-sentence').textContent = sentence;
+      document.getElementById('out-desc').textContent = desc;
+
+      [['past', past], ['perf', perf], ['prog', prog], ['pass', pass]].forEach(([id, el]) => {
+        document.getElementById(`lbl-${id}`).classList.toggle('checked', el.checked);
+      });
+    }
+
+    [past, perf, prog, pass].forEach(el => el.addEventListener('change', updateBuilder));
+    updateBuilder();
+  </script>
+</body>
+</html>
